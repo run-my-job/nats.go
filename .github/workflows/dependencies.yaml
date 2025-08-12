@@ -1,15 +1,9 @@
 name: License Check
 
-on:
-  push:
-    paths:
-      - 'go.mod'
-    branches:
-      - main
-
+on: push
 jobs:
   license-check:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
 
     env:
       BRANCH_NAME: update-report-branch-${{ github.run_id }}
@@ -31,7 +25,8 @@ jobs:
       - name: Run go mod tidy
         run: go mod tidy
       - name: Run license check
-        run: go-licenses report ./... --template dependencies.tpl > dependencies.md
+        run: go-licenses report ./... --template dependencies.tpl > 
+          dependencies.md
 
       - name: Configure git
         run: |
